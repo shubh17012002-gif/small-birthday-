@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vashnavi! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --blush: #ffb7c5;
+            --pastel-rose: #ffd1dc;
+            --peach: #ffdab9;
+            --glass: rgba(255, 255, 255, 0.25);
+            --text-dark: #5d4037;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #ffb7c5, #ffd1dc, #ffdab9, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            color: var(--text-dark);
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="pink"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Intro Scene */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: 1s ease-out;
+        }
+
+        .gift-box {
+            width: 100px;
+            height: 100px;
+            background: var(--blush);
+            position: relative;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: #ff8fa3;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+
+        /* Slide System */
+        .slider-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, .special-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #d81b60, #ff8fa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* Interactive Elements */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #ff8fa3;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05), -5px -5px 15px white;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff8fa3;
+            color: white;
+        }
+
+        /* 3D Cake CSS */
+        .cake-container { position: relative; height: 200px; display: flex; justify-content: center; align-items: flex-end; margin-bottom: 20px; }
+        .cake { width: 150px; height: 100px; background: #f9d9d9; border-radius: 50px 50px 10px 10px; position: relative; box-shadow: 0 10px 0 #f4aebb; }
+        .candle { width: 10px; height: 40px; background: #ff8fa3; position: absolute; top: -40px; left: 70px; border-radius: 5px; }
+        .flame { width: 15px; height: 20px; background: orange; border-radius: 50%; position: absolute; top: -15px; left: -2.5px; animation: flicker 0.5s infinite; }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        /* Particles */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 182, 197, 0.6);
+            pointer-events: none;
+            animation: float Up 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .nav-btns {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        /* Hidden Surprise Button */
+        .secret-egg {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            opacity: 0.1;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        /* Letter Styling */
+        #letter-text {
+            text-align: left;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Audio controls */
+        .audio-ctrl {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: var(--glass);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-ctrl" onclick="toggleMusic()">🎵</div>
+    <div class="secret-egg" onclick="triggerFireworks()">✨</div>
+
+    <div id="intro-overlay">
+        <div class="gift-box" onclick="startExperience()"></div>
+        <p style="margin-top: 20px; color: #ff8fa3; font-weight: 600;">Tap the gift, Vashnavi!</p>
+    </div>
+
+    <div class="slider-container" id="slider">
+        <section class="slide">
+            <div class="glass-card">
+                <h1 id="name-heading">Happy Birthday Vashnavi 💖</h1>
+                <p>23 March • A Special Day for a Special Person</p>
+                <div style="margin-top: 20px; font-size: 40px;">🌸✨🦋</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="special-font">Quick Interrogation!</h2>
+                <p id="question-text">Am I your favorite person? 😏</p>
+                <div style="margin-top: 30px;">
+                    <button class="btn" onclick="handleQuestion('yes')">YES</button>
+                    <button class="btn" id="no-btn" onmouseover="moveNoBtn()" onclick="handleQuestion('no')">NO</button>
+                </div>
+                <p id="answer-response" style="margin-top: 20px; font-weight: bold;"></p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="special-font">Bestie Vibes Only</h2>
+                <div id="joke-card" style="padding: 20px; min-height: 100px; transition: 0.5s;">
+                    "We are best friends. Remember that if you fall, I will pick you up... after I finish laughing! 😂"
+                </div>
+                <button class="btn" onclick="nextJoke()">Next Joke ➡️</button>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="glass-card">
+                <h2 class="special-font">Make a Wish!</h2>
+                <div class="cake-container">
+                    <div class="cake">
+                        <div class="candle" id="candle">
+                            <div class="flame" id="flame"></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" id="cut-btn" onclick="cutCake()">Blow Candle & Cut Cake 🎂</button>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="glass-card" style="max-height: 80vh;">
+                <h2 class="special-font">From My Heart...</h2>
+                <div id="letter-text">
+                    </div>
+                <div id="firework-msg" style="margin-top:15px; display:none;">✨ Look at the sky! ✨</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="nav-btns">
+        <button class="btn" onclick="moveSlide(-1)">Prev</button>
+        <button class="btn" onclick="moveSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slider = document.getElementById('slider');
+        const letterContent = `Happy Birthday, Bestie 🎉💖\n\nI don’t even know where to start, because honestly, you mean so much to me. You’re not just a friend—you’re that one person who makes everything feel lighter, funnier, and just better.\n\nFrom all the random talks to the serious ones, from laughing over nothing to supporting each other when things get tough—you’ve always been there. And that’s something I truly appreciate more than I probably say.\n\nYou’re an amazing person—kind, strong, a little crazy (in a good way 😄), and someone who deserves all the happiness in the world. I feel really lucky to have you as my best friend.`;
+
+        // Sound Effects
+        const clickSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-simple-click-630.mp3');
+        const cheerSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-bright-light-vibe-2790.mp3');
+
+        function startExperience() {
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.display = 'none';
+                document.getElementById('bg-music').play();
+            }, 1000);
+            createFloatingElements();
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            music.paused ? music.play() : music.pause();
+        }
+
+        function moveSlide(dir) {
+            clickSound.play();
+            currentSlide = Math.max(0, Math.min(4, currentSlide + dir));
+            slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            
+            if(currentSlide === 4) startTypewriter();
+        }
+
+        // Slide 2 logic
+        function moveNoBtn() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+        }
+
+        function handleQuestion(choice) {
+            const response = document.getElementById('answer-response');
+            if(choice === 'yes') {
+                response.innerText = "I knew it! You're stuck with me forever! 💖";
+                confetti();
+            } else {
+                response.innerText = "Error 404: Choice not possible. Try again! 😂";
+            }
+        }
+
+        // Slide 3 logic
+        const jokes = [
+            "Friendship is finding that one person who is just as crazy as you! 🤪",
+            "I'd take a bullet for you. Not in the head, but like, the leg or something. 🦵",
+            "Vashnavi: Proof that God has a sense of humor! (jk you're a gem) 💎",
+            "We'll be the old ladies causing trouble in the nursing home! 👵"
+        ];
+        let jokeIdx = 0;
+        function nextJoke() {
+            jokeIdx = (jokeIdx + 1) % jokes.length;
+            document.getElementById('joke-card').innerText = jokes[jokeIdx];
+        }
+
+        // Slide 4 logic
+        function cutCake() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('cut-btn').innerText = "Yummy! 🍰";
+            cheerSound.play();
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            triggerFireworks();
+        }
+
+        // Slide 5 logic
+        let typed = false;
+        function startTypewriter() {
+            if (typed) return;
+            typed = true;
+            let i = 0;
+            const container = document.getElementById('letter-text');
+            function type() {
+                if (i < letterContent.length) {
+                    container.innerHTML += letterContent.charAt(i) === '\n' ? '<br>' : letterContent.charAt(i);
+                    i++;
+                    setTimeout(type, 30);
+                } else {
+                    document.getElementById('firework-msg').style.display = 'block';
+                }
+            }
+            type();
+        }
+
+        function createFloatingElements() {
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = ['🌸','💖','✨','🎈'][Math.floor(Math.random()*4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }
+            setTimeout(createFloatingElements, 2000);
+        }
+
+        function triggerFireworks() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
